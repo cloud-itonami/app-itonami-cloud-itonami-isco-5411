@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace markApparatusReady {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    apparatusDesignation: {
-      displayName: 'ApparatusDesignation';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    apparatusType: {
-      displayName: 'ApparatusType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,12 +47,6 @@ export namespace markApparatusReady {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,28 +59,34 @@ export namespace markApparatusReady {
       nullable: false;
       type: 'string';
     };
-    lastInspectionDate: {
-      displayName: 'LastInspectionDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    mileageSinceService: {
-      displayName: 'MileageSinceService';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    nextServiceDue: {
-      displayName: 'NextServiceDue';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    readinessStatus: {
-      displayName: 'ReadinessStatus';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace markApparatusReady {
   };
 
   /**
-   * Sets readinessStatus to 'ready' and isOperational to true after a completed inspection cycle. Blocked if certificationExpiry on linked GearItems has passed.
+   * Deterministically register a ISCO-5411 concept node from the official codebook.
    */
   export interface Params {
-    readonly apparatusDesignation: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly apparatusType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastInspectionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly mileageSinceService?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nextServiceDue?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly readinessStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace markApparatusReady {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets readinessStatus to 'ready' and isOperational to true after a completed inspection cycle. Blocked if certificationExpiry on linked GearItems has passed.
+     * Deterministically register a ISCO-5411 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: markApparatusReady.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<markApparatusReady.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sets readinessStatus to 'ready' and isOperational to true after a completed inspection cycle. Blocked if certificationExpiry on linked GearItems has passed.
+ * Deterministically register a ISCO-5411 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} apparatusDesignation
- * @param {ActionParam.PrimitiveType<"string">} apparatusType
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectionDate]
- * @param {ActionParam.PrimitiveType<"integer">} [mileageSinceService]
- * @param {ActionParam.PrimitiveType<"timestamp">} [nextServiceDue]
- * @param {ActionParam.PrimitiveType<"string">} readinessStatus
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface markApparatusReady extends ActionDefinition<markApparatusReady.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'markApparatusReady';
-    description: "Sets readinessStatus to 'ready' and isOperational to true after a completed inspection cycle. Blocked if certificationExpiry on linked GearItems has passed.";
-    displayName: 'Mark Apparatus Ready';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-5411 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ApparatusRecord: {
+      Isco5411ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: markApparatusReady.ParamsDefinition;
-    rid: 'ri.action.mark-apparatus-ready';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'mark-apparatus-ready';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: markApparatusReady.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'markApparatusReady';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'mark-apparatus-ready';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const markApparatusReady: markApparatusReady = {
-  apiName: 'markApparatusReady',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'mark-apparatus-ready',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
