@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GearItem } from './GearItem.js';
-import type { CrewShiftAssignment } from './CrewShiftAssignment.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isco5411SchemeEntry } from './Isco5411SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,42 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ApparatusRecord {
+export namespace Isco5411Receipt {
   export type PropertyKeys =
-    | 'apparatusDesignation'
-    | 'apparatusType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspectionDate'
-    | 'mileageSinceService'
-    | 'nextServiceDue'
-    | 'readinessStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly gearItems: GearItem.ObjectSet;
-    readonly governingPolicies: $SingleLinkAccessor<GovernorPolicy>;
-    readonly shiftAssignments: $SingleLinkAccessor<CrewShiftAssignment>;
-    readonly supplyOrders: $SingleLinkAccessor<SupplyOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5411SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApparatusDesignation'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly apparatusDesignation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApparatusType'
-     */
-    readonly apparatusType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,12 +58,6 @@ export namespace ApparatusRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,27 +70,39 @@ export namespace ApparatusRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MileageSinceService'
+     *   display name: 'ReceiptId'
      */
-    readonly mileageSinceService: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'NextServiceDue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nextServiceDue: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadinessStatus'
+     *   display name: 'RootCid'
      */
-    readonly readinessStatus: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace ApparatusRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ApparatusRecord, ApparatusRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5411Receipt, Isco5411Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApparatusRecord.Props = keyof ApparatusRecord.Props,
-  > = $Osdk.Instance<ApparatusRecord, OPTIONS, K>;
+    K extends keyof Isco5411Receipt.Props = keyof Isco5411Receipt.Props,
+  > = $Osdk.Instance<Isco5411Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApparatusRecord.Props = keyof ApparatusRecord.Props,
+    K extends keyof Isco5411Receipt.Props = keyof Isco5411Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ApparatusRecord extends $ObjectTypeDefinition {
+export interface Isco5411Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ApparatusRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5411Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ApparatusRecord.ObjectSet;
-    props: ApparatusRecord.Props;
-    linksType: ApparatusRecord.Links;
-    strictProps: ApparatusRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ApparatusRecord';
-    description: 'A fire-station vehicle or apparatus (engine, ladder, rescue, tanker) tracked for readiness status, maintenance cycles, and inspection history.';
-    displayName: 'Fire Apparatus Record';
+    objectSet: Isco5411Receipt.ObjectSet;
+    props: Isco5411Receipt.Props;
+    linksType: Isco5411Receipt.Links;
+    strictProps: Isco5411Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5411Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5411.';
+    displayName: 'ISCO-5411 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,33 +160,24 @@ export interface ApparatusRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gearItems: $ObjectMetadata.Link<GearItem, true>;
-      governingPolicies: $ObjectMetadata.Link<GovernorPolicy, false>;
-      shiftAssignments: $ObjectMetadata.Link<CrewShiftAssignment, false>;
-      supplyOrders: $ObjectMetadata.Link<SupplyOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5411SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApparatusDesignation'
+       *   display name: 'CanonicalTargetId'
        */
-      apparatusDesignation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApparatusType'
-       */
-      apparatusType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,12 +193,6 @@ export interface ApparatusRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,27 +205,39 @@ export interface ApparatusRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MileageSinceService'
+       *   display name: 'ReceiptId'
        */
-      mileageSinceService: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextServiceDue'
+       *   display name: 'RepositoryAnchorId'
        */
-      nextServiceDue: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadinessStatus'
+       *   display name: 'RootCid'
        */
-      readinessStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface ApparatusRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ApparatusRecord';
+    rid: 'ri.Isco5411Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ApparatusRecord = {
+export const Isco5411Receipt = {
   type: 'object',
-  apiName: 'ApparatusRecord',
+  apiName: 'Isco5411Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ApparatusRecord',
+    rid: 'ri.Isco5411Receipt',
   },
-} satisfies ApparatusRecord & { internalDoNotUseMetadata: { rid: string } } as ApparatusRecord;
+} satisfies Isco5411Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5411Receipt;
